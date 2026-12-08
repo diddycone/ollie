@@ -1002,7 +1002,7 @@ if (document.readyState !== "loading") {
         video.className = "image-gallery-dialog-video";
         video.controls = true;
         video.autoplay = true;
-        video.muted = true;
+        video.muted = false;
         video.loop = true;
         video.playsInline = true;
         video.src = previewVideo.dataset.videoSrc;

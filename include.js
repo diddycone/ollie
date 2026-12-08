@@ -1,6 +1,19 @@
 const siteRoot = new URL(".", document.currentScript.src);
 let sitePathsNormalized = false;
 
+function siteUrl(path) {
+  const siteRelativePath = path.startsWith("/") && !path.startsWith("//")
+    ? path.slice(1)
+    : path;
+  return new URL(siteRelativePath, siteRoot).href;
+}
+
+function sitePath(path) {
+  const url = new URL(path, siteRoot);
+  if (url.origin !== siteRoot.origin || !url.pathname.startsWith(siteRoot.pathname)) return path;
+  return `/${url.pathname.slice(siteRoot.pathname.length)}${url.search}${url.hash}`;
+}
+
 function normalizeSitePaths(root) {
   const pathAttributes = ["href", "src", "poster", "data-video-src", "w3-include-html"];
 
@@ -8,7 +21,7 @@ function normalizeSitePaths(root) {
     pathAttributes.forEach((attribute) => {
       const path = element.getAttribute(attribute);
       if (path?.startsWith("/") && !path.startsWith("//")) {
-        element.setAttribute(attribute, new URL(path.slice(1), siteRoot).href);
+        element.setAttribute(attribute, siteUrl(path));
       }
     });
   });
@@ -132,12 +145,12 @@ function prepareHomepageProjects() {
 
   const images = [];
   const projectLinks = Array.from(document.querySelectorAll("#projects > a")).sort((a, b) => (
-    (projectOrder.get(a.getAttribute("href")) ?? Number.MAX_SAFE_INTEGER) -
-    (projectOrder.get(b.getAttribute("href")) ?? Number.MAX_SAFE_INTEGER)
+    (projectOrder.get(sitePath(a.getAttribute("href"))) ?? Number.MAX_SAFE_INTEGER) -
+    (projectOrder.get(sitePath(b.getAttribute("href"))) ?? Number.MAX_SAFE_INTEGER)
   ));
   projectLinks.forEach((projectLink) => {
     const project = projectLink.querySelector(".project");
-    const projectId = projectLink.getAttribute("href");
+    const projectId = sitePath(projectLink.getAttribute("href"));
     const projectName = project?.querySelector(".project-title")?.textContent.trim();
     if (!project || !projectId) return;
 
@@ -159,7 +172,7 @@ function prepareHomepageProjects() {
 
         const video = document.createElement("video");
         video.dataset.autoplayVideo = "";
-        video.dataset.videoSrc = smallProject.video;
+        video.dataset.videoSrc = siteUrl(smallProject.video);
         video.muted = true;
         video.loop = true;
         video.playsInline = true;
@@ -182,12 +195,12 @@ function prepareHomepageProjects() {
         image.dataset.projectItemId = `${smallProject.id}-${imageIndex}`;
 
         const defaultImage = document.createElement("img");
-        defaultImage.src = `/Images/stand-alone/bw/${defaultFilename}`;
+        defaultImage.src = siteUrl(`/Images/stand-alone/bw/${defaultFilename}`);
         defaultImage.alt = alt;
         defaultImage.className = "img-default";
 
         const colourImage = document.createElement("img");
-        colourImage.src = `/Images/stand-alone/${filename}?v=optimized-images-v1`;
+        colourImage.src = siteUrl(`/Images/stand-alone/${filename}?v=optimized-images-v1`);
         colourImage.alt = "";
         colourImage.className = "img-hover";
 
@@ -223,7 +236,7 @@ function prepareHomepageProjects() {
 
       const link = document.createElement("a");
       link.className = "project-image-link";
-      link.href = href;
+      link.href = siteUrl(href);
       link.dataset.projectType = isSmallProject ? "small" : "main";
       const altText =
         wrapper.querySelector(".img-default")?.alt ||
@@ -330,12 +343,12 @@ function initializeProjectBreadcrumb() {
   if (!selectedFilter || !filterLabels[selectedFilter]) {
     filterCrumb.hidden = true;
     filterLink.textContent = "";
-    filterLink.href = "/work.html";
+    filterLink.href = siteUrl("/work.html");
     return;
   }
 
   filterLink.textContent = filterLabels[selectedFilter];
-  filterLink.href = `/work.html?filter=${encodeURIComponent(selectedFilter)}`;
+  filterLink.href = siteUrl(`/work.html?filter=${encodeURIComponent(selectedFilter)}`);
   filterCrumb.hidden = false;
 }
 
@@ -1020,7 +1033,7 @@ if (document.readyState !== "loading") {
       const homepageProjectLink = imageWrapper.closest("#projects .project-image-link");
       if (
         (homepageProjectLink && homepageProjectLink.dataset.projectType !== "small") ||
-        imageWrapper.closest('a.main-project[href], .projects > a[href^="/project"]')
+        imageWrapper.closest('a.main-project[href], .projects > a[href^="project"]')
       ) return;
 
       event.preventDefault();

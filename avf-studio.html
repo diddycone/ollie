@@ -4,10 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="/Images/favicon.png">
+  <base href="./">
+  <link rel="icon" type="image/png" href="Images/favicon.png">
   <title>A view from the studio</title>
-  <script src="include.js?v=history-navigation-v4"></script>
   <link rel="stylesheet" href="style.css?v=site-typography-v7" />
+  <script src="include.js?v=history-navigation-v4"></script>
 </head>
 
 <body class="plain-misc-page">
@@ -15,7 +16,7 @@
 
   <main class="work-page misc-page">
     <nav class="project-breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Work</a><span aria-hidden="true">/</span>
+      <a href="index.html">Work</a><span aria-hidden="true">/</span>
       <span>Misc</span><span aria-hidden="true">/</span>
       <span aria-current="page">A view from the studio</span>
     </nav>
@@ -76,7 +77,7 @@
       let studioPhotoNumber = 0;
 
       [...studioMedia].sort(newestFirst).forEach((filename) => {
-        const src = `/Images/AVF_studio/${encodeURIComponent(filename)}${filename.endsWith(".mp4") ? "" : "?v=optimized-images-v1"}`;
+        const src = siteUrl(`/Images/AVF_studio/${encodeURIComponent(filename)}${filename.endsWith(".mp4") ? "" : "?v=optimized-images-v1"}`);
 
         if (filename.endsWith(".mp4")) {
           const video = document.createElement("video");

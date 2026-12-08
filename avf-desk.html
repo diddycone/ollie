@@ -4,10 +4,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="/Images/favicon.png">
+  <base href="./">
+  <link rel="icon" type="image/png" href="Images/favicon.png">
   <title>A view from the desk</title>
-  <script src="include.js?v=history-navigation-v4"></script>
   <link rel="stylesheet" href="style.css?v=site-typography-v7" />
+  <script src="include.js?v=history-navigation-v4"></script>
 </head>
 
 <body class="plain-misc-page">
@@ -15,7 +16,7 @@
 
   <main class="work-page misc-page">
     <nav class="project-breadcrumb" aria-label="Breadcrumb">
-      <a href="/">Work</a><span aria-hidden="true">/</span>
+      <a href="index.html">Work</a><span aria-hidden="true">/</span>
       <span>Misc</span><span aria-hidden="true">/</span>
       <span aria-current="page">A view from the desk</span>
     </nav>
@@ -85,7 +86,7 @@
       photo.className = "misc-photo";
 
       const image = document.createElement("img");
-      image.src = `/Images/AVF_desk/${encodeURIComponent(filename)}?v=optimized-images-v1`;
+      image.src = siteUrl(`/Images/AVF_desk/${encodeURIComponent(filename)}?v=optimized-images-v1`);
       image.alt = `Desk photo ${index + 1}`;
       image.loading = "lazy";
       image.decoding = "async";

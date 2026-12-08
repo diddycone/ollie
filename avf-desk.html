@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" class="plain-misc-document">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="/Images/favicon.png">
+  <title>A view from the desk</title>
+  <script src="include.js?v=history-navigation-v4"></script>
+  <link rel="stylesheet" href="style.css?v=site-typography-v7" />
+</head>
+
+<body class="plain-misc-page">
+  <div class="site-navigation" w3-include-html="navigation.html?v=work-panel-v6"></div>
+
+  <main class="work-page misc-page">
+    <nav class="project-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Work</a><span aria-hidden="true">/</span>
+      <span>Misc</span><span aria-hidden="true">/</span>
+      <span aria-current="page">A view from the desk</span>
+    </nav>
+    <h1>
+      A view from the desk
+      <button
+        class="misc-order-toggle"
+        id="desk-order-toggle"
+        type="button"
+        aria-label="Reverse gallery order"
+        aria-pressed="false"
+      >↑</button>
+    </h1>
+    <p class="misc-page-description">A selection of photos from my desk</p>
+    <section class="misc-section" aria-label="Desk photos">
+      <div class="misc-gallery" id="avf-desk-gallery"></div>
+    </section>
+  </main>
+
+  <script>
+    
+    includeHTML();
+
+    const deskImages = [
+      "20240926_121539.jpg",
+      "20240927_122027.jpg",
+      "20240930_113152.jpg",
+      "20241003_145408.jpg",
+      "20241010_154141.jpg",
+      "20241016_143631.jpg",
+      "20241112_153829.jpg",
+      "20241113_144037.jpg",
+      "20241122_112953.jpg",
+      "20241128_131543.jpg",
+      "20241205_121657.jpg",
+      "20241211_143018.jpg",
+      "20250106_155434.jpg",
+      "20250226_124620.jpg",
+      "20250318_125951.jpg",
+      "20250425_144646.jpg",
+      "20251016_012713.jpg",
+      "20251102_173057.jpg",
+      "20251103_163503.jpg",
+      "20251112_140042.jpg",
+      "20260121_170800.jpg",
+      "20260123_150552.jpg",
+      "20260131_142010.jpg",
+      "20260131_220909.jpg",
+      "20260515_114023.jpg",
+      "20260518_173136.jpg",
+      "20260522_111133.jpg",
+      "20261015_174931.jpg",
+      "20261015_202538.jpg",
+      "20261016_141252.jpg",
+      "20261029_170533.jpg"
+    ];
+
+    const deskGallery = document.querySelector("#avf-desk-gallery");
+    const newestFirst = (first, second) => {
+      const firstDate = first.match(/(\d{8}_\d{6})/)?.[1] || "";
+      const secondDate = second.match(/(\d{8}_\d{6})/)?.[1] || "";
+      return secondDate.localeCompare(firstDate);
+    };
+
+    [...deskImages].sort(newestFirst).forEach((filename, index) => {
+      const photo = document.createElement("div");
+      photo.className = "misc-photo";
+
+      const image = document.createElement("img");
+      image.src = `/Images/AVF_desk/${encodeURIComponent(filename)}?v=optimized-images-v1`;
+      image.alt = `Desk photo ${index + 1}`;
+      image.loading = "lazy";
+      image.decoding = "async";
+      photo.append(image);
+
+      const dateMatch = filename.match(/(\d{4})(\d{2})(\d{2})_\d{6}/);
+      if (dateMatch) {
+        const dateStamp = document.createElement("time");
+        dateStamp.className = "misc-photo-date";
+        dateStamp.dateTime = `${dateMatch[1]}-${dateMatch[2]}-${dateMatch[3]}`;
+        dateStamp.textContent = `${dateMatch[1]}.${dateMatch[2]}.${dateMatch[3]}`;
+        photo.append(dateStamp);
+      }
+
+      deskGallery.append(photo);
+    });
+
+    initializeGalleryOrderToggle(
+      document.querySelector("#desk-order-toggle"),
+      deskGallery
+    );
+  </script>
+</body>
+
+</html>

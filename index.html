@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Home</title>
+  <link rel="icon" type="image/png" href="/Images/favicon.png">
+
+  <script src="include.js?v=history-navigation-v18"></script>
+  <link rel="stylesheet" href="style.css?v=site-typography-v14" />
+</head>
+
+<body>
+      <div class="custom-cursor"></div>
+
+
+  <div w3-include-html="navigation.html?v=work-panel-v6"></div>
+
+  <div class="video-container">
+    <video autoplay muted loop playsinline id="bg-video">
+    <source src="Videos/Logo Animation.mp4" type="video/mp4">
+  </video>
+  <div class="content">
+    <!-- <h1>Your Title Here</h1>
+    <p>Your subtitle or text goes here.</p> -->
+  </div>
+  <a class="scroll-down" href="#projects">↓ _Enter_ ↓</a>
+  </div>
+
+  <div class="big-letters">
+    <h1>OLLIE CHAPMAN</h1>
+  </div>
+
+  <div class="projects" id="projects">
+    <a href="/project1/index.html" w3-include-html="project1/block.html?v=project-filter-assignments-v1"></a>
+    <a href="/project2/index.html" w3-include-html="project2/block.html?v=project-filter-assignments-v1"></a>
+    <a href="/project3/index.html" w3-include-html="project3/block.html?v=aphex-web-optimized-v1"></a>
+    <a href="/project4/index.html" w3-include-html="project4/block.html?v=project-filter-assignments-v1"></a>
+    <a href="/project5/index.html" w3-include-html="project5/block.html?v=project-filter-assignments-v2"></a>
+
+  </div>
+  <div class="view-more">
+    <a href="/work.html">View all projects</a>
+  </div>
+
+  <script>
+    includeHTML();
+
+    document.querySelector(".scroll-down").addEventListener("click", (event) => {
+      event.preventDefault();
+      event.currentTarget.hidden = true;
+      window.scrollTo({
+        top: window.innerHeight * 0.7,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+      });
+    });
+  </script>
+
+</body>
+
+</html>

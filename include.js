@@ -174,6 +174,7 @@ function prepareHomepageProjects() {
         video.dataset.autoplayVideo = "";
         video.dataset.videoSrc = siteUrl(smallProject.video);
         video.muted = true;
+        video.setAttribute("muted", "");
         video.loop = true;
         video.playsInline = true;
         video.preload = "none";
